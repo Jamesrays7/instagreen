@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ====================
+   PAGE LAYOUT
+   ==================== */
+.upi-page {
+  min-height: 100vh;
+  background-color: #f4f7f6; /* Light grey background for contrast */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ====================
+   MAIN CARD CONTAINER
+   ==================== */
+.upi-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px; /* Typical mobile payment width */
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Soft, premium shadow */
+  text-align: center;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.upi-box h2 {
+  margin: 0 0 8px;
+  color: #2d3436;
+  font-size: 24px;
+}
+
+.upi-sub {
+  color: #636e72;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* ====================
+   AMOUNT DISPLAY
+   ==================== */
+.upi-amount {
+  background-color: #f0fbf4; /* Very light green tint */
+  border: 1px dashed #2ecc71;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.upi-amount div {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #27ae60;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.upi-amount h1 {
+  margin: 0;
+  font-size: 36px;
+  color: #2d3436;
+  font-weight: 700;
+}
+
+/* ====================
+   APP SELECTION GRID
+   ==================== */
+.upi-apps h3 {
+  text-align: left;
+  font-size: 16px;
+  color: #2d3436;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.upi-app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.upi-app-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Hover effects for apps */
+.upi-app-card:hover {
+  border-color: #2ecc71;
+  background-color: #f9fff9;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.15);
+}
+
+.upi-app-card img {
+  height: 35px; /* Fixed height for consistency */
+  width: auto;
+  object-fit: contain;
+}
+
+.upi-app-card p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+}
+
+/* ====================
+   BUTTONS
+   ==================== */
+.upi-pay-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s;
+}
+
+.upi-pay-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+}
+
+.upi-pay-btn:active {
+  transform: scale(0.98);
+}
+
+.upi-back-btn {
+  background: none;
+  border: none;
+  color: #b2bec3;
+  margin-top: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.upi-back-btn:hover {
+  color: #636e72;
+  text-decoration: underline;
+}
+
+/* ====================
+   SUCCESS SCREEN
+   ==================== */
+.upi-success {
+  text-align: center;
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 90%;
+  animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.upi-success img {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.upi-success h2 {
+  color: #27ae60;
+  margin-bottom: 10px;
+}
+
+.upi-success p {
+  color: #636e72;
+  margin-bottom: 30px;
+}
+
+.upi-home-btn {
+  padding: 12px 30px;
+  background-color: #2d3436;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.upi-home-btn:hover {
+  background-color: #000;
+}

@@ -1,0 +1,125 @@
+/* admin.css */
+
+/* --- 1. GLOBAL RESET --- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Prevents horizontal scroll on the whole page */
+}
+
+/* --- 2. CONTAINER --- */
+.admin-container {
+  width: 100%;
+  max-width: 100%; /* Forces it to fit mobile screen */
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* --- 3. HEADER --- */
+.admin-header {
+  display: flex;
+  flex-direction: column; /* Force stack on mobile */
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.header-content h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* --- 4. MAIN LAYOUT (The Fix) --- */
+.admin-grid {
+  display: flex;           /* Use Flexbox instead of Grid for better control */
+  flex-direction: column;  /* Default: Stack top to bottom */
+  gap: 20px;
+  width: 100%;
+}
+
+/* --- 5. CARDS & FORMS --- */
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  width: 100%; /* Ensure card doesn't exceed screen */
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+/* Generic Input Styling */
+input, select, textarea {
+  width: 100%;       /* Force full width */
+  max-width: 100%;   /* Prevent overflow */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* --- 6. TABLE SCROLLING --- */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto; /* Shows scrollbar ONLY for the table */
+  border: 1px solid #f1f5f9;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 600px; /* Ensures table keeps its shape inside the scroll area */
+  border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+/* --- 7. DESKTOP OVERRIDES --- */
+/* Only apply side-by-side layout if screen is wider than 900px */
+@media (min-width: 900px) {
+  .admin-container {
+    padding: 2rem;
+    max-width: 1280px;
+  }
+
+  .admin-header {
+    flex-direction: row; /* Side by side header on Desktop */
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .admin-grid {
+    display: grid;         /* Switch to Grid on Desktop */
+    grid-template-columns: 350px 1fr;
+    align-items: start;
+  }
+}
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-size: 14px;
+}
+
+.btn-secondary { background: #fff; border-color: #ccc; color: #333; }
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-danger { background: #fff; border-color: #ef4444; color: #ef4444; }
+
+.actions-cell { display: flex; gap: 5px; }

@@ -1,0 +1,354 @@
+/* ====================
+   USER STORE PAGE STYLES
+   ==================== */
+
+.userstore-page {
+  width: 100%;
+  overflow-x: hidden;
+  margin-top: 0;
+  font-family: sans-serif; /* Ensures clean font across the new elements */
+}
+
+/* ---------------- NEW: ANNOUNCEMENT BAR ---------------- */
+/* ---------------- ANNOUNCEMENT BAR (RUNNING TEXT) ---------------- */
+.announcement-bar {
+  background-color: #ebffef;
+  color: #000000;
+  width: 100%;
+  overflow: hidden; /* Hides the text when it moves outside the box */
+  white-space: nowrap; /* Prevents text from wrapping to a second line */
+  padding: 10px 0; /* Vertical padding only */
+  position: relative;
+  z-index: 10;
+}
+
+.scrolling-text {
+  display: inline-block;
+  padding-left: 100%; /* Starts the text off-screen on the right */
+  animation: scroll-left 20s linear infinite; /* 20s = Speed (lower is faster) */
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  margin: 0; /* Remove default paragraph margin */
+}
+
+/* Pause the animation when the user hovers over it */
+
+/* The Animation Logic */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------------- HERO CAROUSEL (EXISTING) ---------------- */
+.hero-carousel {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-slide {
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 50px;
+  background-size: cover;
+  background-position: center;
+  animation: fade 12s infinite;
+  color: white;
+  position: absolute;
+}
+
+.slide1 {
+  background-image: url("https://farm.ws/wp-content/uploads/2024/11/What-is-Crop-Farming_-Everything-You-Need-to-Know.webp");
+}
+.slide2 {
+  background-image: url("https://d1hm90tax3m3th.cloudfront.net/web/vegetables.jpg");
+  animation-delay: 4s;
+}
+.slide3 {
+  background-image: url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=60");
+  animation-delay: 8s;
+}
+
+/* fade animation */
+@keyframes fade {
+  0% {opacity: 1;}
+  33% {opacity: 0;}
+  66% {opacity: 0;}
+  100% {opacity: 1;}
+}
+
+.carousel-text {
+
+  padding: 20px 28px;
+  border-radius: 14px;
+  animation: slideUp 0.8s ease;
+  backdrop-filter: blur(1px);
+}
+
+.carousel-text h1 {
+  font-size: 36px;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.carousel-text p {
+  font-size: 16px;
+  opacity: 0.95;
+}
+
+@keyframes slideUp {
+  from {transform: translateY(20px); opacity: 0;}
+  to {transform: translateY(0); opacity: 1;}
+}
+
+/* ---------------- NEW: FEATURES SECTION (TRUST BADGES) ---------------- */
+.features-section {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 40px 20px;
+  background-color: #f8fff9; /* Very light green tint */
+  border-bottom: 1px solid #e0e0e0;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 200px;
+}
+
+
+
+/* NEW: Style the image inside the span */
+.feature-icon img {
+  width: 150px;       /* Adjust icon size */
+  height: 150px;
+  object-fit: contain; /* Ensures icon doesn't stretch weirdly */
+}
+
+.feature-item h3 {
+  font-size: 18px;
+  color: #2b7a3a;
+  margin-bottom: 5px;
+}
+
+.feature-item p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ---------------- INTRO SECTION ---------------- */
+.store-intro {
+  text-align: center;
+  margin: 40px 0 20px;
+}
+
+.store-intro h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #2b7a3a;
+}
+
+/* ---------------- NEW: SEARCH & FILTER CONTROLS ---------------- */
+.store-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 0 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.category-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 8px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  color: #555;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background-color: #2b7a3a;
+  color: white;
+  border-color: #2b7a3a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(43, 122, 58, 0.2);
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrapper input {
+  padding: 12px 45px 12px 20px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  width: 260px;
+  outline: none;
+  font-size: 15px;
+  transition: border 0.3s;
+}
+
+.search-wrapper input:focus {
+  border-color: #2b7a3a;
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  font-size: 18px;
+  color: #aaa;
+}
+
+/* ---------------- PRODUCT GRID ---------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  padding: 20px;
+  margin: auto;
+  margin-bottom: 60px;
+}
+
+/* NEW: No Results Message */
+.no-results {
+  grid-column: 1 / -1; /* Spans full width of grid */
+  text-align: center;
+  padding: 40px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  color: #666;
+}
+
+/* ---------------- NEW: NEWSLETTER SECTION ---------------- */
+.newsletter-section {
+  background-color: #2b7a3a; /* Main brand color */
+  background-image: linear-gradient(45deg, #2b7a3a 0%, #3d9e50 100%);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.newsletter-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.newsletter-input-group {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.newsletter-input-group input {
+  padding: 14px 20px;
+  border-radius: 30px 0 0 30px;
+  border: none;
+  width: 300px;
+  max-width: 60%;
+  font-size: 16px;
+  outline: none;
+}
+
+.newsletter-input-group button {
+  padding: 14px 30px;
+  background-color: #1a4d24; /* Darker green button */
+  color: white;
+  border: none;
+  border-radius: 0 30px 30px 0;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.newsletter-input-group button:hover {
+  background-color: #0d2b13;
+}
+
+/* ---------------- LEGACY: CATEGORY ROW (Kept just in case) ---------------- */
+.category-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 30px auto;
+  flex-wrap: wrap;
+}
+
+.cat-card {
+  background: white;
+  padding: 18px 22px;
+  border-radius: 12px;
+  font-size: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform .2s;
+  cursor: pointer;
+}
+
+.cat-card:hover {
+  transform: translateY(-6px);
+}
+
+.cat-card span {
+  font-size: 14px;
+  color: #2b7a3a;
+  font-weight: 700;
+}
+
+/* mobile tuning */
+@media (max-width: 720px) {
+  .hero-carousel { height: 240px; }
+  .carousel-slide { height: 240px; }
+  .carousel-text h1 { font-size: 26px; }
+  .product-grid { gap: 14px; }
+  
+  /* New Mobile tweaks */
+  .store-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-wrapper input {
+    width: 100%;
+  }
+  .newsletter-input-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .newsletter-input-group input, 
+  .newsletter-input-group button {
+    width: 100%;
+    border-radius: 30px;
+    max-width: 100%;
+  }
+}
