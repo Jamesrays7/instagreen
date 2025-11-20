@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import './UPIpayment.css' 
+import './UPIPayment.css' 
 
 export default function UPIPayment() {
   const navigate = useNavigate();
